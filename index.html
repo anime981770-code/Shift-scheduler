@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>排班系統 | Nursing Scheduler</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <h1>🏥 排班系統 Nursing Scheduler</h1>
+
+  <section id="month-select">
+    <label for="monthPicker">選擇月份：</label>
+    <input type="month" id="monthPicker" />
+  </section>
+
+  <section id="staff-input">
+    <h2>員工資料</h2>
+    <textarea id="staffData" rows="10" cols="80">
+[
+  {"姓名":"小明","可當Leader":true,"想排班":["D","E","N"],"應休天數":8,"指定休假":[5,12]},
+  {"姓名":"小華","可當Leader":false,"想排班":["D","E"],"應休天數":8,"指定休假":[7,14]},
+  {"姓名":"阿珍","可當Leader":true,"想排班":["D"],"應休天數":8,"指定休假":[10]},
+  {"姓名":"小美","可當Leader":false,"想排班":["E","N"],"應休天數":6,"指定休假":[]},
+  {"姓名":"小安","可當Leader":false,"想排班":["D"],"應休天數":6,"指定休假":[]},
+  {"姓名":"阿中","可當Leader":false,"想排班":["D","N"],"應休天數":8,"指定休假":[20]}
+]
+    </textarea>
+    <br />
+    <button id="generateBtn">🗓️ 生成排班表</button>
+    <button id="exportBtn" disabled>📤 匯出 Excel</button>
+    <button id="clearStorageBtn">🧹 清除儲存資料</button>
+  </section>
+
+  <section id="schedule">
+    <h2>本月排班表（可點擊修改）</h2>
+    <table id="scheduleTable" border="1">
+      <thead>
+        <tr>
+          <th>日期</th>
+          <th>白班 (D)</th>
+          <th>小夜 (E)</th>
+          <th>大夜 (N)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
